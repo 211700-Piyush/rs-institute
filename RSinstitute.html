@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RS Institute of Academic Studies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --seagreen: #2e8b57;
+      --seagreen-dark: #1f6b42;
+      --seagreen-footer: #a8d5b8;
+      --beige: #f5f0e8;
+      --white: #ffffff;
+      --text-dark: #1a2e22;
+      --text-mid: #3a5a47;
+      --gold: #c9a84c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--beige);
+      color: var(--text-dark);
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: var(--seagreen);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 70px;
+      box-shadow: 0 3px 16px rgba(46,139,87,.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .brand-name span {
+      display: block;
+      font-size: .72rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    .nav-links { display: flex; list-style: none; gap: .4rem; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .55rem 1.1rem;
+      border-radius: 5px;
+      transition: background .25s, color .25s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      background: var(--white);
+      color: var(--seagreen);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 6vw;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--seagreen-dark);
+      text-align: center;
+      margin-bottom: .4rem;
+    }
+
+    .section-divider {
+      width: 70px; height: 4px;
+      background: var(--gold);
+      margin: 0 auto 3rem;
+      border-radius: 2px;
+    }
+
+    /* HOME */
+    #home { background: var(--beige); padding-top: 90px; }
+
+    .home-hero-text { text-align: center; margin-bottom: 3rem; }
+
+    .home-hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--seagreen-dark);
+      line-height: 1.15;
+    }
+
+    .home-hero-text p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      max-width: 580px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .home-pics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .home-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 30px rgba(46,139,87,.18);
+      transition: transform .3s;
+      background: var(--white);
+    }
+
+    .home-card:hover { transform: translateY(-6px); }
+    .home-card .img-wrap { width: 100%; height: 260px; overflow: hidden; }
+    .home-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .home-card:hover img { transform: scale(1.05); }
+
+    .home-card .caption {
+      padding: 1.1rem 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--seagreen-dark);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ABOUT */
+    #about { background: #eef7f1; }
+
+    .about-intro {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .about-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 5px 22px rgba(46,139,87,.15);
+      transition: transform .3s;
+    }
+
+    .about-card:hover { transform: translateY(-5px); }
+    .about-card .img-wrap { height: 220px; overflow: hidden; }
+    .about-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .about-card:hover img { transform: scale(1.06); }
+
+    .about-card .label {
+      padding: .85rem 1.2rem;
+      font-weight: 700;
+      color: var(--seagreen-dark);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* TOPPERS */
+    #toppers { background: var(--beige); }
+
+    .toppers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .topper-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(46,139,87,.15);
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .topper-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(46,139,87,.25);
+    }
+
+    .topper-card .img-wrap { height: 200px; overflow: hidden; }
+    .topper-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .topper-card:hover img { transform: scale(1.07); }
+
+    .topper-card .info { padding: .9rem .8rem 1rem; }
+
+    .topper-card .info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--seagreen-dark);
+      font-weight: 700;
+    }
+
+    .topper-card .info .school { font-size: .78rem; color: var(--text-mid); margin-top: .25rem; }
+
+    .topper-card .info .rank {
+      display: inline-block;
+      margin-top: .5rem;
+      background: var(--seagreen);
+      color: var(--white);
+      font-size: .75rem;
+      font-weight: 700;
+      padding: .2rem .7rem;
+      border-radius: 20px;
+      letter-spacing: .05em;
+    }
+
+    /* FOUNDER */
+    #founder { background: #eef7f1; }
+
+    .founder-inner { max-width: 520px; margin: 0 auto; text-align: center; }
+
+    .founder-img-wrap {
+      width: 270px; height: 270px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.6rem;
+      border: 6px solid var(--seagreen);
+      box-shadow: 0 8px 32px rgba(46,139,87,.25);
+    }
+
+    .founder-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .founder-caption {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--seagreen-dark);
+    }
+    .quote-caption{
+      font-family : "Playfair Display", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--seagreen-dark);
+      margin-top: 1.4rem;
+    }
+
+    .founder-caption span {
+      display: block;
+      font-family: 'Lato', sans-serif;
+      font-size: .95rem;
+      font-weight: 400;
+      color: var(--text-mid);
+      margin-top: .4rem;
+    }
+
+    .founder-quote {
+      margin-top: 1.4rem;
+      font-style: italic;
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.8;
+      border-left: 4px solid var(--gold);
+      padding-left: 1.2rem;
+      text-align: left;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--seagreen-footer);
+      color: var(--text-dark);
+      padding: 60px 6vw 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(46,139,87,.3);
+    }
+
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--seagreen-dark);
+      margin-bottom: .7rem;
+    }
+
+    .footer-brand p { font-size: .9rem; line-height: 1.75; color: var(--text-mid); }
+
+    .footer-social { display: flex; gap: .7rem; margin-top: 1.2rem; flex-wrap: wrap; }
+
+    .footer-social a {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--seagreen);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: background .25s, transform .2s;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover { background: var(--seagreen-dark); transform: translateY(-3px); }
+
+    .footer-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--seagreen-dark);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .55rem; }
+    .footer-col ul li a { text-decoration: none; color: var(--text-mid); font-size: .88rem; transition: color .2s; cursor: pointer; }
+    .footer-col ul li a:hover { color: var(--seagreen-dark); }
+
+    .footer-col .contact-item {
+      display: flex; align-items: flex-start; gap: .6rem;
+      margin-bottom: .6rem; font-size: .87rem; color: var(--text-mid);
+    }
+    .footer-col .contact-item i { color: var(--seagreen); margin-top: 3px; flex-shrink: 0; }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 1.2rem 0;
+      font-size: .83rem;
+      color: var(--text-mid);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .toppers-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .home-pics { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .brand-name { font-size: 1rem; }
+      .nav-links a { padding: .45rem .65rem; font-size: .78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a class="brand" onclick="scrollToSection('home')">
+    <div class="brand-logo">&#127979;</div>
+    <div class="brand-name">
+      RS Institute
+      <span>of Academic Studies</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('home')">Home</a></li>
+    <li><a onclick="scrollToSection('about')">About</a></li>
+    <li><a onclick="scrollToSection('toppers')">Toppers</a></li>
+    <li><a onclick="scrollToSection('founder')">Founder</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="home-hero-text">
+    <h1>Shaping Minds,<br>Building Futures</h1>
+    <p>RS Institute of Academic Studies &mdash; where academic brilliance meets character, compassion, and creativity.</p>
+  </div>
+  <div class="home-pics">
+    <div class="home-card">
+      <div class="img-wrap">
+        <img src="campus5.jpeg" alt="Campus"/>
+      </div>
+      <div class="caption">&#127978; Our Vibrant Campus &mdash; A Place to Grow</div>
+    </div>
+    <div class="home-card">
+      <div class="img-wrap">
+        <img src="campus6.jpeg" alt="Students"/>
+      </div>
+      <div class="caption">&#128218; Empowering Every Student, Every Day</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Us</h2>
+  <div class="section-divider"></div>
+  <p class="about-intro">
+    Established <strong>since 2016</strong> with a vision to nurture holistic learners, RS Institute of Academic Studies stands as a beacon of academic and co-curricular achievement. Our world-class amenities ensure every student thrives in an inspiring environment.
+  </p>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="img-wrap">
+        <img src="campus1.jpeg" alt="Library"/>
+      </div>
+      <div class="label">&#128214; Arts Batch - I</div>
+    </div>
+    <div class="about-card">
+      <div class="img-wrap">
+        <img src="campus2.jpeg" alt="Science Lab"/>
+      </div>
+      <div class="label">&#128300; Arts Batch - II</div>
+    </div>
+    <div class="about-card">
+      <div class="img-wrap">
+        <img src="about3.jpeg" alt="Sports"/>
+      </div>
+      <div class="label">&#127941; Distributions  </div>
+    </div>
+    <div class="about-card">
+      <div class="img-wrap">
+        <img src="campus4.jpeg" alt="Classroom"/>
+      </div>
+      <div class="label">&#128161; Collaborative Classrooms</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPPERS -->
+<section id="toppers">
+  <h2 class="section-title">Our Toppers</h2>
+  <div class="section-divider"></div>
+  <div class="toppers-grid">
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="pratyusha.jpeg" alt="Pratyusha Basu"/></div>
+      <div class="info">
+        <h3>Pratyusha Basu</h3>
+        <div class="school">Kendriya Vidyalaya Kankinara</div>
+        <span class="rank">Class X &mdash; Rank 1</span>
+      </div>
+    </div>
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="ayush.jpeg" alt="Ayush Gupta"/></div>
+      <div class="info">
+        <h3>Ayush Gupta</h3>
+        <div class="school">Oxford English School</div>
+        <span class="rank">Class IX &mdash; Rank 1</span>
+      </div>
+    </div>
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="madhurima.jpeg" alt="Topper 3"/></div>
+      <div class="info">
+        <h3>Madhurima Roy</h3>
+        <div class="school">Army Public School Barrackpore</div>
+        <span class="rank">Class X &mdash; SST - 95/100 </span>
+      </div>
+    </div>
+
+    <!-- <div class="topper-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Topper 4"/></div>
+      <div class="info">
+        <h3>Student Name</h3>
+        <div class="school">RS Institute of Academic Studies</div>
+        <span class="rank">Class &mdash; Rank</span>
+      </div>
+    </div>
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Topper 5"/></div>
+      <div class="info">
+        <h3>Student Name</h3>
+        <div class="school">RS Institute of Academic Studies</div>
+        <span class="rank">Class &mdash; Rank</span>
+      </div>
+    </div>
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80" alt="Topper 6"/></div>
+      <div class="info">
+        <h3>Student Name</h3>
+        <div class="school">RS Institute of Academic Studies</div>
+        <span class="rank">Class &mdash; Rank</span>
+      </div>
+    </div>
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80" alt="Topper 7"/></div>
+      <div class="info">
+        <h3>Student Name</h3>
+        <div class="school">RS Institute of Academic Studies</div>
+        <span class="rank">Class &mdash; Rank</span>
+      </div>
+    </div>
+
+    <div class="topper-card">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Topper 8"/></div>
+      <div class="info">
+        <h3>Student Name</h3>
+        <div class="school">RS Institute of Academic Studies</div>
+        <span class="rank">Class &mdash; Rank</span>
+      </div>
+    </div> -->
+
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <h2 class="section-title">Our Founder</h2>
+  <div class="section-divider"></div>
+  <div class="founder-inner">
+    <div class="founder-img-wrap">
+      <img src="founder_1.jpeg" alt="Founder"/>
+    </div>
+    <div class="founder-caption">
+      Rajesh Shaw
+      <span>Founder &mdash; RS Institute of Academic Studies</span>
+    </div>
+    <blockquote class="founder-quote">
+      &ldquo;Education is not the filling of a pail, but the lighting of a fire. At RS Institute, we ignite that fire in every child &mdash; nurturing curiosity, courage, and the relentless pursuit of knowledge.&rdquo;
+    </blockquote>
+    <blockquote class="quote-caption">
+      <i>&ldquo;Padh Lo chahe kahin se , Marks aaye yahin se&rdquo;</i>
+    </blockquote>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>&#127979; RS Institute of Academic Studies</h2>
+      <p>Dedicated to academic excellence and holistic development since 2016. Committed to building a brighter tomorrow, one student at a time.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/rseduinstitute" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/r.s.institute?igsh=YmI2MHdxMzYxYXA3" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <!-- <a href="#" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a> -->
+        <a href="https://youtube.com/@kvwallahbhaiya?si=xikmJeinZF5iaeAe" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <!-- <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a> -->
+        <a href="https://wa.me/917003530354" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=r.s.institute.since2016@gmail.com" aria-label="Gmail"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a onclick="scrollToSection('home')">Home</a></li>
+        <li><a onclick="scrollToSection('about')">About Us</a></li>
+        <li><a onclick="scrollToSection('toppers')">Toppers</a></li>
+        <li><a onclick="scrollToSection('founder')">Our Founder</a></li>
+        <!-- <li><a href="#">Admissions</a></li> -->
+        <!-- <li><a href="#">Gallery</a></li> -->
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Programs</h3>
+      <ul>
+        <li><a href="#">Primary School (I&ndash;V)</a></li>
+        <li><a href="#">Middle School (VI&ndash;VIII)</a></li>
+        <li><a href="#">Secondary (IX&ndash;X)</a></li>
+        <li><a href="#">Senior Secondary (XI&ndash;XII)</a></li>
+        <li><a href="#">Science Stream</a></li>
+        <!-- <li><a href="#">Commerce Stream</a></li> -->
+        <li><a href="#">Arts Stream</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>RS Institute of Academic Studies, West Bengal</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+91 7003530354</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>r.s.institute.since2016@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-clock"></i>
+        <span>Mon &ndash; Sat: 10:00 AM &ndash; 8:00 PM</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 RS Institute of Academic Studies. All rights reserved. &nbsp;|&nbsp; Designed with &#10084;&#65039; for a brighter future.
+  </div>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    var section = document.getElementById(id);
+    if (!section) return;
+    var navHeight = document.getElementById('mainNav').offsetHeight;
+    var top = section.getBoundingClientRect().top + window.pageYOffset - navHeight;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
